@@ -14,7 +14,7 @@ flowchart LR
   API -->|Upload Audio| Storage["Supabase Storage<br/>(lecture-audio)"]
   API -->|BackgroundTasks| Pipeline["Async AI Pipeline"]
   Pipeline -->|verbose_json timestamps| Groq["Groq Whisper<br/>whisper-large-v3-turbo"]
-  Pipeline -->|JSON notes + 768d embeddings| Gemini["Google Gemini<br/>2.5 Flash + embedding-001"]
+  Pipeline -->|JSON notes + 768d embeddings| Gemini["Google Gemini<br/>3.5 Flash Lite + embedding-001"]
   Pipeline -->|Segments, Notes, Vectors| DB["Supabase PostgreSQL<br/>pgvector + GIN FTS"]
 ```
 

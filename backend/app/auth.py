@@ -1,8 +1,10 @@
 """Authentication: verify Supabase Auth JWTs sent as `Authorization: Bearer <jwt>`."""
 
+import ssl
 from functools import lru_cache
 from typing import TypedDict
 
+import certifi
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -20,7 +22,8 @@ class CurrentUser(TypedDict):
 @lru_cache
 def _get_jwks_client(supabase_url: str) -> jwt.PyJWKClient:
     jwks_url = f"{supabase_url.rstrip('/')}/auth/v1/.well-known/jwks.json"
-    return jwt.PyJWKClient(jwks_url, cache_keys=True)
+    ssl_ctx = ssl.create_default_context(cafile=certifi.where())
+    return jwt.PyJWKClient(jwks_url, cache_keys=True, ssl_context=ssl_ctx)
 
 
 def _unauthorized(detail: str) -> HTTPException:

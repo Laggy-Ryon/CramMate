@@ -186,3 +186,11 @@ $$;
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('lecture-audio', 'lecture-audio', false, 26214400)
 on conflict (id) do update set file_size_limit = 26214400, public = false;
+
+-- 11. Explicit schema & table grants for Supabase roles
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant all on all sequences in schema public to service_role;
+grant select, insert, update, delete on all tables in schema public to authenticated;
+grant execute on function public.hybrid_search_lectures(text, vector, uuid, uuid, int) to authenticated, service_role;
+

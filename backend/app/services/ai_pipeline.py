@@ -3,6 +3,7 @@
 import io
 import json
 import logging
+from functools import lru_cache
 from typing import Any
 
 from google import genai
@@ -46,6 +47,7 @@ class _GeneratedNotesBundle(BaseModel):
     flashcards: list[_GeneratedFlashcard] = Field(default_factory=list)
 
 
+@lru_cache
 def get_gemini_client() -> genai.Client:
     return genai.Client(api_key=get_settings().gemini_api_key)
 
