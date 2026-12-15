@@ -28,8 +28,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-eb-garamond)", "Georgia", "serif"],
-        sans: ["var(--font-figtree)", "system-ui", "sans-serif"],
+        serif: ["'EB Garamond Variable'", "Georgia", "serif"],
+        sans: ["'Figtree Variable'", "system-ui", "sans-serif"],
       },
       boxShadow: {
         editorial: "3px 3px 0px #1A1A1A",

@@ -1,20 +1,9 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Figtree } from "next/font/google";
+import "@fontsource-variable/eb-garamond";
+import "@fontsource-variable/eb-garamond/wght-italic.css";
+import "@fontsource-variable/figtree";
 import { ToastProvider } from "@/components/ToastProvider";
 import "./globals.css";
-
-const ebGaramond = EB_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-eb-garamond",
-});
-
-const figtree = Figtree({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-figtree",
-});
 
 export const metadata: Metadata = {
   title: "CramMate — Voice in Motion for Lectures",
@@ -28,7 +17,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${ebGaramond.variable} ${figtree.variable}`}>
+    <html lang="en">
       <body className="min-h-screen bg-cream font-sans text-ink antialiased selection:bg-lavender selection:text-ink">
         <ToastProvider>{children}</ToastProvider>
       </body>
